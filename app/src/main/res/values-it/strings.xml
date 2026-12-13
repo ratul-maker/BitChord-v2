@@ -1563,4 +1563,7 @@
     <string name="replay_year_summary_minutes">Minuti ascoltati</string>
     <string name="replay_year_mute">Disattiva l’audio della storia</string>
     <string name="replay_year_unmute">Riattiva l’audio della storia</string>
+    <string name="double_tap_seek">Double-tap to seek</string>
+    <string name="double_tap_seek_subtitle">Double-tap the left or right side of the player to jump back or ahead</string>
+    <string name="double_tap_seek_value">%1$d seconds</string>
 </resources>

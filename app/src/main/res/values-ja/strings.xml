@@ -1591,4 +1591,7 @@
     <string name="replay_year_summary_minutes">再生時間（分）</string>
     <string name="replay_year_mute">ストーリーをミュート</string>
     <string name="replay_year_unmute">ストーリーのミュートを解除</string>
+    <string name="double_tap_seek">Double-tap to seek</string>
+    <string name="double_tap_seek_subtitle">Double-tap the left or right side of the player to jump back or ahead</string>
+    <string name="double_tap_seek_value">%1$d seconds</string>
 </resources>

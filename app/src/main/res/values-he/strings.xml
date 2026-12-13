@@ -1629,4 +1629,7 @@
     <string name="replay_year_summary_minutes">דקות האזנה</string>
     <string name="replay_year_mute">השתקת הסיפור</string>
     <string name="replay_year_unmute">ביטול השתקת הסיפור</string>
+    <string name="double_tap_seek">Double-tap to seek</string>
+    <string name="double_tap_seek_subtitle">Double-tap the left or right side of the player to jump back or ahead</string>
+    <string name="double_tap_seek_value">%1$d seconds</string>
 </resources>
