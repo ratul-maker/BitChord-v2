@@ -21,18 +21,36 @@ jobs:
         cache: gradle
 
     - name: Setup Secrets (Keystore & local.properties)
+      env:
+        KEYSTORE_B64: ${{ secrets.KEYSTORE_BASE64 }}
+        KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+        KEY_ALIAS_SECRET: ${{ secrets.KEY_ALIAS }}
+        KEY_PASS_SECRET: ${{ secrets.KEY_PASSWORD }}
       run: |
         echo "LASTFM_API_KEY=${{ secrets.LASTFM_API_KEY }}" > local.properties
         echo "LASTFM_SECRET=${{ secrets.LASTFM_SECRET }}" >> local.properties
         echo "LISTEN_TOGETHER_SERVER=${{ secrets.LISTEN_TOGETHER_SERVER }}" >> local.properties
         echo "ADDON_AUTH_SERVER=${{ secrets.ADDON_AUTH_SERVER }}" >> local.properties
 
-        echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > bitchord-release.jks
+        # No signing secrets (a fork without its own key): sign with a throwaway
+        # key made for this run. Installs fine, but later builds signed with a
+        # different key won't install over it.
+        if [ -n "$KEYSTORE_B64" ]; then
+          echo "$KEYSTORE_B64" | base64 -d > bitchord-release.jks
+          STORE_PASS="$KEYSTORE_PASS"; ALIAS="$KEY_ALIAS_SECRET"; KEY_PASS="$KEY_PASS_SECRET"
+        else
+          echo "::warning::No signing secrets set; using a throwaway test key."
+          STORE_PASS="throwaway-$(date +%s)"; ALIAS="bitchord"; KEY_PASS="$STORE_PASS"
+          keytool -genkeypair -v -keystore bitchord-release.jks -alias "$ALIAS" \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "$STORE_PASS" -keypass "$KEY_PASS" \
+            -dname "CN=BitChord test, O=Test, C=US"
+        fi
         {
           echo "storeFile=bitchord-release.jks"
-          echo "storePassword=${{ secrets.KEYSTORE_PASSWORD }}"
-          echo "keyAlias=${{ secrets.KEY_ALIAS }}"
-          echo "keyPassword=${{ secrets.KEY_PASSWORD }}"
+          echo "storePassword=$STORE_PASS"
+          echo "keyAlias=$ALIAS"
+          echo "keyPassword=$KEY_PASS"
         } > keystore.properties
 
     - name: Grant execute permission for gradlew
