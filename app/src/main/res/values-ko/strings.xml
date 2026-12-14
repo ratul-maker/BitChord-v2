@@ -1469,4 +1469,6 @@
     <string name="double_tap_seek">Double-tap to seek</string>
     <string name="double_tap_seek_subtitle">Double-tap the left or right side of the player to jump back or ahead</string>
     <string name="double_tap_seek_value">%1$d seconds</string>
+    <string name="player_theme_amoled">AMOLED</string>
+    <string name="player_theme_amoled_subtitle">Pure black behind the player and lyrics, easy on OLED screens and battery</string>
 </resources>
