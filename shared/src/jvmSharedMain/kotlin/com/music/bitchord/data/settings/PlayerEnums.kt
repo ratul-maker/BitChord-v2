@@ -37,6 +37,9 @@ enum class PlayerTheme {
 
     /** The cover blurred across the whole screen, as the lyrics and queue are. */
     SIMPLE,
+
+    /** Plain black behind the whole player, lyrics and queue included. */
+    AMOLED,
 }
 
 /** The surface that was last open inside the expanded player. */
